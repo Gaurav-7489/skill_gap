@@ -1,13 +1,15 @@
 import '@fontsource-variable/inter'
+import { Compass } from 'lucide-react'
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
 import { lazy, Suspense } from 'react'
 import { createRoot } from 'react-dom/client'
 import { BrowserRouter, Link, Route, Routes } from 'react-router-dom'
 import { Toaster } from 'sonner'
-import { Loading } from './components/UI'
+import { Loading, PageHeading } from './components/UI'
 import { SessionProvider } from './context/SessionProvider'
 import { Workspace } from './layouts/Workspace'
 import './styles.css'
+import './career.css'
 
 const AuthPage = lazy(() => import('./pages/Auth').then((module) => ({ default: module.AuthPage })))
 const ResetPage = lazy(() => import('./pages/Auth').then((module) => ({ default: module.ResetPage })))
@@ -47,7 +49,7 @@ createRoot(document.getElementById('root')!).render(
         <Route path="analytics" element={<Analytics />} />
         <Route path="settings" element={<Settings />} />
         <Route path="admin" element={<Admin />} />
-        <Route path="*" element={<main><h1>Page unavailable</h1><Link to="/">Return to overview</Link></main>} />
+        <Route path="*" element={<><PageHeading icon={Compass} title="Page unavailable" /><Link to="/" className="button secondary">Return to overview</Link></>} />
       </Route>
     </Routes></Suspense>
     <Toaster position="bottom-right" richColors closeButton />

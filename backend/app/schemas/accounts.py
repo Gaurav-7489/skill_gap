@@ -21,6 +21,7 @@ class Account(BaseModel):
     email: EmailStr
     name: str
     role: Literal["student", "admin"]
+    is_guest: bool
 
 
 class SessionView(BaseModel):

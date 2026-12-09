@@ -1,4 +1,4 @@
-import { Plus, ShieldCheck } from 'lucide-react'
+import { BriefcaseBusiness, ClipboardList, FileText, Flag, Mic, Plus, ScanLine, ShieldCheck, Users } from 'lucide-react'
 import { useState } from 'react'
 import { Navigate } from 'react-router-dom'
 import { DataState, formatDate, Paging } from '../components/Domain'
@@ -27,6 +27,12 @@ const fields: Record<Entity, FieldSpec[]> = {
     { key: 'concepts', label: 'Rubric concepts, separated by commas', kind: 'list' }, { key: 'exemplar', label: 'Example answer', kind: 'long' }],
 }
 const names: Record<Entity, string> = { jobs: 'Job listings', skills: 'Skill taxonomy', resources: 'Learning resources', questions: 'Interview questions' }
+
+const statIcons = {
+  users: Users, jobs: BriefcaseBusiness, skills: ScanLine, resumes: FileText,
+  interviews: Mic, applications: ClipboardList, reports: Flag,
+}
+const numberFormat = new Intl.NumberFormat()
 
 function CatalogueEditor({ entity, row, close }: { entity: Entity; row?: Row; close: () => void }) {
   const roles = useData<Career[]>('/careers')
@@ -79,7 +85,7 @@ function Catalogue({ entity }: { entity: Entity }) {
       <Paging page={page} limit={20} total={data.total} set={setPage} /></>}</DataState></div>
   </Panel>{editing === 'new' ? <CatalogueEditor key="new" entity={entity} close={() => setEditing(null)} /> : typeof editing === 'number' ?
     <DataState query={detail}>{(row) => <CatalogueEditor key={row.id} row={row} entity={entity} close={() => setEditing(null)} />}</DataState> :
-    <Panel><Empty title="Choose an entry to edit">Changes are recorded in the administration log.</Empty></Panel>}</div>
+    <Panel><Empty title="Choose an entry to edit" icon={ClipboardList} /></Panel>}</div>
 }
 
 function Accounts() {
@@ -123,12 +129,16 @@ export default function AdminPage() {
   const stats = useData<Record<string, number>>(account?.role === 'admin' ? '/admin' : null)
   if (account?.role !== 'admin') return <Navigate to="/" replace />
   const tabs = [['overview', 'Overview'], ['users', 'Users'], ...Object.entries(names), ['reports', 'Reports'], ['log', 'Activity log']] as const
-  return <><PageHeading title="Administration" action={<Tag tone="info"><ShieldCheck size={16} /> Administrator</Tag>}>
-    Manage platform accounts, curated career content and reports.</PageHeading>
+  return <><PageHeading icon={ShieldCheck} title="Administration" action={<Tag tone="info"><ShieldCheck size={16} /> Administrator</Tag>} />
     <div className="segmented admin-tabs" aria-label="Administration section">{tabs.map(([key, label]) => <button key={key} aria-pressed={tab === key}
       className={tab === key ? 'selected' : ''} onClick={() => setTab(key as typeof tab)}>{label}</button>)}</div>
-    {tab === 'overview' ? <DataState query={stats}>{(data) => <div className="metric-strip">{Object.entries(data).map(([key, value]) =>
-      <div key={key}><span className="capitalize">{key}</span><strong>{value}</strong></div>)}</div>}</DataState> :
+    {tab === 'overview' ? <DataState query={stats}>{(data) => <div className="admin-metrics">{Object.entries(data).map(([key, value]) => {
+      const Icon = statIcons[key as keyof typeof statIcons] ?? ShieldCheck
+      return <div className="admin-metric" key={key}>
+        <span className="feature-icon"><Icon size={20} aria-hidden="true" /></span>
+        <strong>{numberFormat.format(value)}</strong><span className="capitalize">{key}</span>
+      </div>
+    })}</div>}</DataState> :
       tab === 'users' ? <Accounts /> : tab === 'reports' ? <Reports /> : tab === 'log' ? <Log /> : <Catalogue entity={tab} key={tab} />}
   </>
 }

@@ -1,4 +1,4 @@
-import { Check, ImagePlus, Plus, Trash2 } from 'lucide-react'
+import { Check, ImagePlus, Plus, Trash2, UserRound } from 'lucide-react'
 import { useEffect, useState } from 'react'
 import { toast } from 'sonner'
 import { DataState, RoleSelect, SkillSelect } from '../components/Domain'
@@ -44,6 +44,7 @@ function Picture({ profile }: { profile: Profile }) {
   }, [profile.has_avatar, revision])
   return <div className="picture-row">
     {profile.has_avatar && preview ? <img className="profile-picture" alt="Your profile" src={preview} /> : <span className="avatar profile-picture">{profile.name.slice(0, 2).toUpperCase()}</span>}
+    <div className="profile-identity"><strong>{profile.name}</strong>{profile.headline && <small>{profile.headline}</small>}</div>
     <div className="actions"><label className="button secondary file-button"><ImagePlus size={16} /> {upload.isPending ? 'Uploading…' : 'Upload picture'}
       <input aria-label="Upload picture" type="file" accept="image/png,image/jpeg,image/webp" disabled={upload.isPending}
         onChange={(event) => { const file = event.target.files?.[0]; if (file) upload.mutate(file); event.target.value = '' }} /></label>
@@ -60,7 +61,7 @@ function Skills() {
     message: 'Skill saved.', onSaved: () => setSelected(null),
   })
   const remove = useSave((id: number) => api.delete(`/skills/mine/${id}`), { message: 'Skill removed.' })
-  return <Panel title="My skills"><div className="stack"><p className="muted">Add technical and soft skills and assess the ones you can demonstrate.</p>
+  return <Panel title="My skills" className="soft-panel"><div className="stack">
     <DataState query={mine}>{(items) => items.length ? <ul className="table-list">{items.map((skill) => <li key={skill.id}><div><strong>{skill.name}</strong><small>{skill.category}</small></div>
       <Tag tone="info">{skill.proficiency ? `${skill.proficiency}/5` : 'Unassessed'}</Tag>
       <button className="button secondary" onClick={() => { setSelected(skill.id); setLevel(skill.proficiency) }}>Edit</button>
@@ -101,8 +102,8 @@ function Projects() {
 
 export default function ProfilePage() {
   const profile = useData<Profile>('/profile')
-  return <><PageHeading title="My profile">Set your target career and record the skills and projects you can discuss.</PageHeading>
-    <div className="split"><div className="stack"><Panel title="Profile details"><DataState query={profile}>{(data) => <>
+  return <><PageHeading icon={UserRound} title="My profile" />
+    <div className="split"><div className="stack"><Panel title="Profile details" className="featured-panel"><DataState query={profile}>{(data) => <>
       <Picture profile={data} /><ProfileForm profile={data} /></>}</DataState></Panel><Projects /></div><Skills /></div>
   </>
 }

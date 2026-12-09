@@ -1,4 +1,4 @@
-export type Account = { id: number; email: string; name: string; role: 'student' | 'admin' }
+export type Account = { id: number; email: string; name: string; role: 'student' | 'admin'; is_guest: boolean }
 export type Session = { access_token: string; user: Account }
 export type Profile = {
   name: string

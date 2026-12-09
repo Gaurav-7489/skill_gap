@@ -125,3 +125,12 @@ test('administrator creates and removes a catalogue entry and sees its audit log
   await expect(page.getByText('Deleted catalogue entry', { exact: true }).first()).toBeVisible()
   await screen(page, 'administration')
 })
+
+test('skipping login opens a guest workspace and survives a reload', async ({ page }) => {
+  await page.goto('/login')
+  await page.getByRole('button', { name: 'Skip login' }).click()
+  await expect(page.getByRole('heading', { name: 'Welcome, Guest' })).toBeVisible()
+  await expect(page.getByText('Guest session', { exact: true })).toBeVisible()
+  await page.reload()
+  await expect(page.getByRole('heading', { name: 'Welcome, Guest' })).toBeVisible()
+})

@@ -52,3 +52,29 @@ def test_dev_password_recovery_is_single_use(clients):
     assert client.post("/api/auth/reset", json=values).status_code == 400
     assert client.get("/api/auth/me").status_code == 401
     assert client.post("/api/auth/login", json={"email": user["email"], "password": values["password"]}).status_code == 200
+
+
+def test_guest_sessions_are_private_and_refreshable(clients):
+    first = clients()
+    second = clients()
+    assert first.post("/api/auth/guest", headers={"Origin": "https://unexpected.example"}).status_code == 403
+    guests = []
+    for client in (first, second):
+        response = client.post("/api/auth/guest")
+        assert response.status_code == 201
+        data = response.json()
+        assert data["user"]["role"] == "student"
+        assert data["user"]["is_guest"]
+        client.headers["Authorization"] = f"Bearer {data['access_token']}"
+        guests.append(data["user"])
+
+    assert guests[0]["id"] != guests[1]["id"]
+    assert first.put("/api/profile", json={"name": "Private profile"}).status_code == 200
+    assert second.get("/api/profile").json()["name"] == "Guest"
+    refreshed = first.post("/api/auth/refresh")
+    assert refreshed.status_code == 200
+    assert refreshed.json()["user"]["name"] == "Private profile"
+    assert first.get("/api/admin").status_code == 403
+    assert "development_token" not in second.post("/api/auth/forgot", json={"email": guests[0]["email"]}).json()
+    assert first.post("/api/auth/logout").status_code == 204
+    assert first.get("/api/profile").status_code == 401

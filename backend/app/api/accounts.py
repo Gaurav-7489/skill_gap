@@ -1,4 +1,5 @@
 import io
+import secrets
 import warnings
 from datetime import timedelta
 
@@ -48,7 +49,7 @@ profile = APIRouter(prefix="/profile", tags=["profile"])
 
 
 def account(db: Db, user: User):
-    return Account(id=user.id, email=user.email, name=get_profile(db, user.id).name, role=user.role)
+    return Account(id=user.id, email=user.email, name=get_profile(db, user.id).name, role=user.role, is_guest=user.is_guest)
 
 
 def session_view(db: Db, user: User, family: str):
@@ -73,12 +74,27 @@ def register(payload: Register, request: Request, response: Response, db: Db):
     return session_view(db, user, family)
 
 
+@auth.post("/guest", status_code=201, response_model=SessionView)
+def start_guest(request: Request, response: Response, db: Db):
+    cookie_origin(request)
+    rate_limit(db, request, "guest", 10, 300)
+    user = User(
+        email=f"guest.{secrets.token_hex(16)}@example.com",
+        password_hash=hash_password(secrets.token_urlsafe(32)),
+        is_guest=True,
+    )
+    db.add(user)
+    db.flush()
+    db.add(StudentProfile(user_id=user.id, name="Guest"))
+    return session_view(db, user, issue_refresh(db, response, user))
+
+
 @auth.post("/login", response_model=SessionView)
 def login(payload: Credentials, request: Request, response: Response, db: Db):
     cookie_origin(request)
     rate_limit(db, request, "login", 12, 60)
     user = db.scalar(select(User).where(User.email == payload.email.lower()).with_for_update())
-    if not verify_password(payload.password, user.password_hash if user else None) or not user.active:
+    if not verify_password(payload.password, user.password_hash if user else None) or not user.active or user.is_guest:
         raise HTTPException(401, "Email or password is incorrect.")
     old = request.cookies.get(COOKIE)
     prior = find_refresh(db, old) if old else None
@@ -114,13 +130,11 @@ def me(user: CurrentUser, db: Db):
 
 @auth.post("/forgot")
 def forgot(payload: Forgot, request: Request, db: Db):
-    import secrets
-
     rate_limit(db, request, "forgot", 6, 300)
     result = {"message": "If the account exists, follow the configured password recovery procedure."}
     if settings().app_env == "production":
         return {"message": "Contact your SkillBridge administrator to recover account access."}
-    user = db.scalar(select(User).where(User.email == payload.email.lower(), User.active.is_(True)).with_for_update())
+    user = db.scalar(select(User).where(User.email == payload.email.lower(), User.active.is_(True), User.is_guest.is_(False)).with_for_update())
     if user:
         token = secrets.token_urlsafe(38)
         db.execute(update(PasswordResetToken).where(
@@ -151,6 +165,8 @@ def reset(payload: Reset, request: Request, db: Db):
 
 @auth.post("/change-password", status_code=204)
 def change_password(payload: ChangePassword, request: Request, user: CurrentUser, db: Db):
+    if user.is_guest:
+        raise HTTPException(403, "Guest sessions do not have a password.")
     rate_limit(db, request, "change-password", 8, 300)
     user = db.scalar(select(User).where(User.id == user.id).with_for_update().execution_options(populate_existing=True))
     if not verify_password(payload.current_password, user.password_hash):

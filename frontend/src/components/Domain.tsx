@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react'
-import { Empty, Field, Loading, Meter, Problem, Tag } from './UI'
+import { Empty, Field, Loading, Meter, Problem, ScoreBadge, Tag } from './UI'
 import type { Career, Match, Skill } from '../types/domain'
 
 export const componentLabels: Record<string, string> = {
@@ -45,14 +45,17 @@ export function Chips({ values, tone }: { values: string[]; tone?: string }) {
 }
 
 export function MatchDetails({ match }: { match: Match }) {
-  return <div className="stack"><div className="match-header"><div><h3>{match.title}</h3><p className="muted">{match.explanation}</p></div>
-    <strong>{match.overall}%</strong></div>
+  return <div className="stack"><div className="match-header"><h3>{match.title}</h3>
+    <ScoreBadge value={match.overall} /></div>
     <div className="chips"><Tag tone="info">{match.method}</Tag></div>
     <ScoreRows values={match.components} weights={match.weights} />
     <div className="grid-two"><div><h3>Matching skills</h3><Chips values={match.matched} tone="good" /></div>
       <div><h3>Missing required skills</h3><Chips values={match.missing_required} tone="attention" /></div>
       <div><h3>Missing optional skills</h3><Chips values={match.missing_optional} /></div></div>
-    {match.improvements.length > 0 && <ul className="text-list">{match.improvements.map((tip) => <li key={tip}>{tip}</li>)}</ul>}
+    <details className="disclosure"><summary>Score details</summary>
+      <p className="muted">{match.explanation}</p>
+      {match.improvements.length > 0 && <ul className="text-list">{match.improvements.map((tip) => <li key={tip}>{tip}</li>)}</ul>}
+    </details>
   </div>
 }
 

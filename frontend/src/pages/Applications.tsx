@@ -1,4 +1,4 @@
-import { Columns3, List, Plus } from 'lucide-react'
+import { Columns3, List, Plus, ClipboardList } from 'lucide-react'
 import { useState } from 'react'
 import { useSearchParams } from 'react-router-dom'
 import { DataState, formatDate } from '../components/Domain'
@@ -51,18 +51,17 @@ export default function ApplicationsPage() {
   }
   const move = useSave(({ id, status }: { id: number; status: Status }) => api.patch(`/applications/${id}/status`, { status }),
     { message: 'Application status updated.' })
-  return <><PageHeading title="Application tracker" action={<button className="button primary" onClick={() => add()}><Plus size={17} /> Add application</button>}>
-    Track saved jobs, applications and interview dates in one place.</PageHeading>
+  return <><PageHeading icon={ClipboardList} title="Application tracker" action={<button className="button primary" onClick={() => add()}><Plus size={17} /> Add application</button>} />
     <div className="stack">
       {jobId && <DataState query={job}>{(item) => <Editor key={`linked-${item.id}`} input={{ ...initial, company: item.company, title: item.title, description: item.description,
         job_id: item.id }} close={() => setParams({})} />}</DataState>}
       {editor && <Editor key={editor.key} input={editor.input} id={editor.id} close={() => setEditor(undefined)} />}
       <DataState query={results}>{(data) => <>
-        <div className="metric-strip">{statuses.map((status) => <div key={status}><span>{status}</span><strong>{data.stats[status]}</strong></div>)}</div>
+        <div className="metric-strip pipeline-metrics">{statuses.map((status) => <div key={status} data-status={status}><span>{status}</span><strong>{data.stats[status]}</strong></div>)}</div>
         <Panel title="Applications" action={<div className="segmented plain" aria-label="Application view">
           <button aria-pressed={view === 'list'} className={view === 'list' ? 'selected' : ''} onClick={() => setView('list')}><List size={16} /> List</button>
           <button aria-pressed={view === 'board'} className={view === 'board' ? 'selected' : ''} onClick={() => setView('board')}><Columns3 size={16} /> Board</button></div>}>
-          {view === 'board' ? <div className="board">{toBoard(data.items).map(({ status, entries }) => <section key={status} className="board-lane">
+          {view === 'board' ? <div className="board">{toBoard(data.items).map(({ status, entries }) => <section key={status} className="board-lane" data-status={status}>
             <h3>{status} <Tag>{data.stats[status]}</Tag></h3>
             {entries.map((item) => <article key={item.id} className="board-item">
               <button className="inline-link" onClick={() => edit(item)}>{item.title}</button><small>{item.company}</small>
@@ -72,7 +71,7 @@ export default function ApplicationsPage() {
           </section>)}</div> : data.items.length ? <ul className="table-list">{data.items.map((item) => <li key={item.id}>
             <div><strong>{item.title}</strong><small>{item.company}{item.interview_date ? ` · Interview ${formatDate(item.interview_date)}` : ''}</small></div>
             <Tag tone={item.status === 'Selected' ? 'good' : 'info'}>{item.status}</Tag><button className="button secondary" onClick={() => edit(item)}>Edit</button>
-          </li>)}</ul> : <Empty title="No applications yet">Add a job you plan to apply for.</Empty>}
+          </li>)}</ul> : <Empty title="No applications yet" icon={ClipboardList} />}
         </Panel>
         <Panel title="Saved listings">{data.saved.length ? <ul className="table-list">{data.saved.map((item) => <li key={item.id}>
           <div><strong>{item.title}</strong><small>{item.company}</small></div><button className="button secondary" onClick={() => add(item)}>Create application</button></li>)}</ul>
