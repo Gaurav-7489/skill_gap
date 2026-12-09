@@ -4,6 +4,7 @@ import { Hero } from "./components/Hero";
 import { Marquee } from "./components/Marquee";
 import { HowItWorks } from "./components/HowItWorks";
 import { Bento } from "./components/Bento";
+import { Gallery } from "./components/Gallery";
 import { CTA } from "./components/CTA";
 import { Footer } from "./components/Footer";
 
@@ -17,6 +18,7 @@ export default function App() {
           <Marquee />
           <HowItWorks />
           <Bento />
+          <Gallery />
           <CTA />
         </main>
         <Footer />

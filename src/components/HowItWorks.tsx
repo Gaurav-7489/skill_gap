@@ -5,9 +5,24 @@ import { EASE, Eyebrow } from "./ui";
 import { Radar, type Axis } from "./Radar";
 
 const steps = [
-  { title: "Capture what you can do", body: "Pick skills from a library and rate each one honestly. Levels, not vague tags." },
-  { title: "Compare against the role", body: "Choose a target role and see every gap side by side on one shape." },
-  { title: "Follow the shortest path", body: "Get ordered milestones for the gaps that move you forward first." },
+  {
+    title: "Capture what you can do",
+    body: "Pick skills from a library and rate each one honestly. Levels, not vague tags.",
+    photo: "/photos/code.jpg",
+    alt: "Lines of source code on a dark screen",
+  },
+  {
+    title: "Compare against the role",
+    body: "Choose a target role and see every gap side by side on one shape.",
+    photo: "/photos/discussion.jpg",
+    alt: "Two people discussing work across a laptop",
+  },
+  {
+    title: "Follow the shortest path",
+    body: "Get ordered milestones for the gaps that move you forward first.",
+    photo: "/photos/presenter.jpg",
+    alt: "Presenter speaking to a team in a bright open office",
+  },
 ];
 
 const skillChips = [
@@ -92,9 +107,19 @@ export function HowItWorks() {
                   transition={{ duration: 0.6, ease: EASE }}
                   className="absolute inset-0 grid place-items-center p-8"
                 >
+                  <img
+                    src={steps[active].photo}
+                    alt={steps[active].alt}
+                    loading="lazy"
+                    decoding="async"
+                    className="absolute inset-0 h-full w-full object-cover opacity-40"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-panel via-panel/70 to-panel/30" />
+                  <div className="relative w-full">
                   {active === 0 && <CaptureVisual />}
                   {active === 1 && <CompareVisual />}
                   {active === 2 && <PathVisual />}
+                  </div>
                 </motion.div>
               </AnimatePresence>
 
