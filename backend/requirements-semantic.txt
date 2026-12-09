@@ -1,0 +1,4 @@
+-r requirements.txt
+sentence-transformers>=5,<6
+filelock>=4.3,<5
+setuptools>=84.1

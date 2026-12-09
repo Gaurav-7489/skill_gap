@@ -1,0 +1,31 @@
+TypeScript|JavaScript
+React|JavaScript,HTML,CSS
+Web Accessibility|HTML
+FastAPI|Python
+Django|Python
+Flask|Python
+Pytest|Python
+PostgreSQL|SQL
+Database Indexing|SQL
+Database Backup|PostgreSQL
+Query Optimization|Database Indexing
+Pandas|Python
+Data Visualization|Data Cleaning
+Model Evaluation|Statistics,Machine Learning
+Machine Learning|Python,Statistics
+Deep Learning|Machine Learning
+Natural Language Processing|Python
+Embeddings|Natural Language Processing
+Sentence Transformers|Embeddings
+MLOps|Machine Learning,Docker
+Kubernetes|Docker,Linux
+Terraform|Cloud IAM
+Docker|Linux
+Test Automation|Test Planning
+End-to-End Testing|Test Automation
+Playwright|JavaScript
+Usability Testing|User Research
+Prototyping|Wireframing
+Acceptance Criteria|User Stories
+Incident Response|Log Analysis
+Security Monitoring|Networking
