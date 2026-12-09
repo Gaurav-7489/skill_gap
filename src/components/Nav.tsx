@@ -5,6 +5,7 @@ import { Button, Logo } from "./ui";
 
 const links = [
   { href: "#how", label: "How it works" },
+  { href: "#platform", label: "Platform" },
   { href: "#features", label: "Features" },
   { href: "#teams", label: "Teams" },
 ];

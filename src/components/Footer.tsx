@@ -7,6 +7,7 @@ export function Footer() {
         <Logo />
         <nav className="flex gap-6 text-sm text-white/45">
           <a href="#how" className="hover:text-white">How it works</a>
+          <a href="#platform" className="hover:text-white">Platform</a>
           <a href="#features" className="hover:text-white">Features</a>
           <a href="#teams" className="hover:text-white">Teams</a>
         </nav>
