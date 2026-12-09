@@ -7,6 +7,7 @@ from sqlalchemy.exc import SQLAlchemyError
 from starlette.exceptions import HTTPException
 
 from app.api.accounts import auth, profile
+from app.api.development import applications, builder, interviews, projects
 from app.api.intelligence import careers, jobs, resources, skills
 from app.api.resumes import router as resumes
 from app.api.roadmaps import router as roadmaps
@@ -61,4 +62,7 @@ app.include_router(profile, prefix="/api")
 app.include_router(resumes, prefix="/api")
 
 for router in (careers, jobs, resources, skills, roadmaps):
+    app.include_router(router, prefix="/api")
+
+for router in (applications, builder, interviews, projects):
     app.include_router(router, prefix="/api")
