@@ -2,6 +2,7 @@ import { Download, Route } from 'lucide-react'
 import { Link, useSearchParams } from 'react-router-dom'
 import { PolarAngleAxis, PolarGrid, PolarRadiusAxis, Radar, RadarChart, ResponsiveContainer, Tooltip } from 'recharts'
 import { Chips, DataState, RoleSelect } from '../components/Domain'
+import { SkillQuiz } from '../components/SkillQuiz'
 import { Empty, Field, Meter, PageHeading, Panel, Tag } from '../components/UI'
 import { useData, useSave } from '../hooks/data'
 import { api, download } from '../services/api'
@@ -40,6 +41,7 @@ export default function GapsPage() {
       </div></Panel>
       <Panel title="Proficiency guide"><div className="stack"><p className="muted">1 means familiar, 2 means guided practice, 3 means independent practice, 4 means advanced practice, and 5 means confident enough to teach.</p>
         <p className="muted">Resume detections indicate mentions. Set your own proficiency to count a required skill as matched.</p></div></Panel>
+      <SkillQuiz />
     </div><Panel title="Assess your skills"><div className="stack">{data.skills.map((item) => <article className="task-row" key={item.id}>
       <div className="row-between"><div><h3>{item.name}</h3><p className="muted">{item.required ? 'Required' : 'Optional'} · Target {item.target}/5</p></div>
       <Tag tone={item.status === 'Matched' ? 'good' : item.status === 'Optional' ? '' : 'attention'}>{item.status}</Tag></div>

@@ -18,6 +18,7 @@ from app.models.entities import (
     Skill,
     SkillAlias,
     SkillPrerequisite,
+    SkillQuizQuestion,
     StudentProfile,
     User,
 )
@@ -126,6 +127,13 @@ def seed(db, demo=False):
     if db.get(SeedStamp, "catalogue-v1") is None:
         seed_catalogue(db)
         db.add(SeedStamp(version="catalogue-v1"))
+    if db.get(SeedStamp, "skill-quizzes-v1") is None:
+        indices = dict(db.execute(select(Skill.name, Skill.id)).all())
+        for name, prompt, options, answer, explanation in lines("quizzes.txt"):
+            if name in indices:
+                get_or_create(db, SkillQuizQuestion, {"skill_id": indices[name], "prompt": prompt},
+                              options=options.split(";"), answer=int(answer), explanation=explanation)
+        db.add(SeedStamp(version="skill-quizzes-v1"))
     if demo and settings().app_env != "production":
         seed_account(db, *DEMO_STUDENT, "student")
         seed_account(db, *DEMO_ADMIN, "admin")

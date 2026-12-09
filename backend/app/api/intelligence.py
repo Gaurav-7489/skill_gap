@@ -18,6 +18,7 @@ from app.models.entities import (
     SavedJob,
     Skill,
     SkillGapReport,
+    SkillQuizQuestion,
     User,
     UserSkill,
 )
@@ -273,3 +274,38 @@ def save_job(job_id: int, db: Db, user: CurrentUser):
 def unsave(job_id: int, db: Db, user: CurrentUser):
     db.execute(delete(SavedJob).where(SavedJob.user_id == user.id, SavedJob.job_id == job_id))
     db.commit()
+
+
+
+class QuizSubmission(BaseModel):
+    answers: dict[int, int] = Field(max_length=30)
+
+
+@skills.get("/quizzes")
+def quiz_catalogue(db: Db, _user: CurrentUser):
+    items = db.execute(select(Skill.id, Skill.name, func.count(SkillQuizQuestion.id)).join(
+        SkillQuizQuestion, SkillQuizQuestion.skill_id == Skill.id).group_by(Skill.id, Skill.name).order_by(Skill.name))
+    return [{"id": skill_id, "name": name, "count": count} for skill_id, name, count in items]
+
+
+def quiz_questions(db: Db, skill_id: int):
+    exists(db, Skill, skill_id)
+    questions = list(db.scalars(select(SkillQuizQuestion).where(SkillQuizQuestion.skill_id == skill_id).order_by(SkillQuizQuestion.id)))
+    if not questions:
+        raise HTTPException(404, "This skill does not have a practice quiz.")
+    return questions
+
+
+@skills.get("/{skill_id}/quiz")
+def get_quiz(skill_id: int, db: Db, _user: CurrentUser):
+    return [serialize(item, "id", "prompt", "options") for item in quiz_questions(db, skill_id)]
+
+
+@skills.post("/{skill_id}/quiz")
+def grade_quiz(skill_id: int, payload: QuizSubmission, db: Db, _user: CurrentUser):
+    questions = quiz_questions(db, skill_id)
+    if payload.answers.keys() != {item.id for item in questions} or any(choice not in range(4) for choice in payload.answers.values()):
+        raise HTTPException(422, "Choose one answer for every quiz question.")
+    feedback = [{"id": item.id, "correct": payload.answers[item.id] == item.answer, "answer": item.answer,
+                 "explanation": item.explanation} for item in questions]
+    return {"correct": sum(item["correct"] for item in feedback), "total": len(feedback), "feedback": feedback}

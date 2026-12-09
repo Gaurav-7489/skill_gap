@@ -312,3 +312,13 @@ class SeedStamp(Base):
     __tablename__ = "seed_stamps"
     version: Mapped[str] = mapped_column(String(50), primary_key=True)
     applied_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow)
+
+
+class SkillQuizQuestion(Record, Base):
+    __tablename__ = "skill_quiz_questions"
+    __table_args__ = (UniqueConstraint("skill_id", "prompt"), CheckConstraint("answer BETWEEN 0 AND 3", name="valid_quiz_answer"))
+    skill_id: Mapped[int] = mapped_column(ForeignKey("skills.id", ondelete="CASCADE"), index=True)
+    prompt: Mapped[str] = mapped_column(String(300))
+    options: Mapped[list] = mapped_column(JSON)
+    answer: Mapped[int]
+    explanation: Mapped[str] = mapped_column(Text)

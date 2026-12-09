@@ -30,6 +30,7 @@ export function Workspace() {
   const closeButton = useRef<HTMLButtonElement>(null)
   useEffect(() => {
     if (!mobile) return
+    const trigger = openButton.current
     closeButton.current?.focus()
     const media = window.matchMedia('(min-width: 721px)')
     const closeOnResize = () => { if (media.matches) setMobile(false) }
@@ -39,7 +40,7 @@ export function Workspace() {
     return () => {
       media.removeEventListener('change', closeOnResize)
       window.removeEventListener('keydown', closeOnEscape)
-      openButton.current?.focus()
+      trigger?.focus()
     }
   }, [mobile])
   if (loading) return <main className="auth-loading"><Loading /></main>

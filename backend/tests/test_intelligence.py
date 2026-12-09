@@ -124,3 +124,18 @@ def test_gap_match_and_regeneration(clients):
     assert regenerated["tasks"][0]["completed"]
     assert all(task["hours"] == 1 for task in regenerated["tasks"] if not task["completed"])
     assert client.get("/api/roadmaps").json()[0] == regenerated
+
+
+def test_optional_quiz_grades_without_changing_proficiency(clients):
+    student = clients()
+    create_account(student)
+    catalogue = student.get("/api/skills/quizzes").json()
+    skill = next(item for item in catalogue if item["name"] == "SQL")
+    path = f"/api/skills/{skill['id']}/quiz"
+    quiz = student.get(path).json()
+    assert len(quiz) == 2
+    assert "answer" not in quiz[0]
+    feedback = student.post(path, json={"answers": {item["id"]: index * 2 for index, item in enumerate(quiz)}})
+    assert feedback.status_code == 200
+    assert feedback.json()["correct"] == 2
+    assert student.get("/api/skills/mine").json() == []
