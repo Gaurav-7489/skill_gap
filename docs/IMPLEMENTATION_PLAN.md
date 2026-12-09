@@ -17,15 +17,16 @@ The existing checkout starts at commit `8155b32` on `main`. Build on `feat/skill
 
 ## Acceptance traceability
 
-- [ ] A and security. Register, sign in, rotate and revoke sessions, enforce roles and ownership, and persist profile.
-- [ ] B, K. Source dashboard and readiness history from actual assessments and progress.
-- [ ] C. Upload both formats, extract and preview actual content, correct skills, delete private files.
-- [ ] D, E. Load 50+ sample jobs from PostgreSQL, search and analyze catalogue or custom descriptions with component scores.
-- [ ] F, G. Assess skills, generate reports and weekly plans, preserve and reload completed tasks.
-- [ ] H. Seed 100+ questions and persist rubric feedback and interview history.
-- [ ] I. Provide evidence-based suggestions, editable drafts and a working PDF export.
-- [ ] J. Save jobs, manage applications, persist board changes, show status analytics.
-- [ ] L. Restrict admin tools and audit changes to the catalogue and users.
-- [ ] Verify PostgreSQL migrations and restart persistence, offline core, frontend controls and mobile views.
-- [ ] Run tests and production build, verify setup, document limitations and capture screenshots.
-- [ ] Push the verified branch and open a PR into main.
+- [x] A and security. Register, sign in, rotate and revoke sessions, enforce roles and ownership, and persist profile.
+- [x] B, K. Source dashboard and readiness history from actual assessments and progress.
+- [x] C. Upload both formats, extract and preview actual content, correct skills, delete private files.
+- [x] D, E. Load 50+ sample jobs from PostgreSQL, search and analyze catalogue or custom descriptions with component scores.
+- [x] F, G. Assess skills, generate reports and weekly plans, preserve and reload completed tasks.
+- [x] H. Seed 100+ questions and persist rubric feedback and interview history.
+- [x] I. Provide evidence-based suggestions, editable drafts and a working PDF export.
+- [x] J. Save jobs, manage applications, persist board changes, show status analytics.
+- [x] L. Restrict admin tools and audit changes to the catalogue and users.
+- [x] Verify PostgreSQL migrations and restart persistence, offline core, frontend controls and mobile views.
+- [x] Run tests and production build, verify the manual setup, document limitations and capture screenshots.
+- [ ] Run Compose against a Docker daemon and verify public hosting.
+- [x] Push the verified branch and open a PR into main.
