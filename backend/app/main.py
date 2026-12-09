@@ -7,11 +7,15 @@ from sqlalchemy.exc import SQLAlchemyError
 from starlette.exceptions import HTTPException
 
 from app.api.accounts import auth, profile
+from app.api.intelligence import careers, jobs, resources, skills
 from app.api.resumes import router as resumes
+from app.api.roadmaps import router as roadmaps
+from app.core.body_limit import UploadBodyLimit
 from app.core.config import settings
 from app.database.session import engine
 
 app = FastAPI(title="SkillBridge AI", version="1.0.0", docs_url="/api/docs", openapi_url="/api/openapi.json")
+app.add_middleware(UploadBodyLimit, max_bytes=max(settings().upload_max_bytes, 2 * 1024 * 1024) + 256 * 1024)
 app.add_middleware(
     CORSMiddleware,
     allow_origins=settings().origins,
@@ -56,3 +60,5 @@ app.include_router(auth, prefix="/api")
 app.include_router(profile, prefix="/api")
 app.include_router(resumes, prefix="/api")
 
+for router in (careers, jobs, resources, skills, roadmaps):
+    app.include_router(router, prefix="/api")

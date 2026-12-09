@@ -8,6 +8,7 @@ from app.core.security import rate_limit
 from app.ml.skills import Taxonomy
 from app.models.entities import ExtractedSkill, JobMatch, Notification, Resume, Skill
 from app.repositories.records import owned, serialize
+from app.schemas.intelligence import ResumeSummary, ResumeView
 from app.services.documents import analyze_resume, parse_resume
 
 router = APIRouter(prefix="/resumes", tags=["resumes"])
@@ -29,12 +30,12 @@ def view(db: Db, row: Resume, *, full=False):
     return result
 
 
-@router.get("")
+@router.get("", response_model=list[ResumeSummary])
 def list_resumes(db: Db, user: CurrentUser):
     return [view(db, row) for row in db.scalars(select(Resume).where(Resume.user_id == user.id).order_by(Resume.id.desc()))]
 
 
-@router.post("", status_code=201)
+@router.post("", status_code=201, response_model=ResumeView)
 def upload(file: UploadFile, request: Request, db: Db, user: CurrentUser):
     rate_limit(db, request, f"resume-{user.id}", 10, 60)
     raw = file.file.read(settings().upload_max_bytes + 1)
@@ -54,7 +55,7 @@ def upload(file: UploadFile, request: Request, db: Db, user: CurrentUser):
     return view(db, row, full=True)
 
 
-@router.get("/{resume_id}")
+@router.get("/{resume_id}", response_model=ResumeView)
 def detail(resume_id: int, db: Db, user: CurrentUser):
     return view(db, owned(db, Resume, resume_id, user.id), full=True)
 
@@ -65,7 +66,7 @@ def source(resume_id: int, db: Db, user: CurrentUser):
     return Response(row.source, media_type=row.media_type, headers={"Content-Disposition": f'attachment; filename="{row.filename}"'})
 
 
-@router.put("/{resume_id}/skills")
+@router.put("/{resume_id}/skills", response_model=ResumeView)
 def correct_skills(resume_id: int, payload: SkillCorrections, db: Db, user: CurrentUser):
     row = owned(db, Resume, resume_id, user.id, lock=True)
     skills = set(payload.skill_ids)
