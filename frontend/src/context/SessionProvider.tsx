@@ -29,6 +29,10 @@ export function SessionProvider({ children }: { children: ReactNode }) {
     setAccount(session.user)
   }
 
+  function updateName(name: string) {
+    setAccount((previous) => previous ? { ...previous, name } : null)
+  }
+
   async function signOut() {
     await sessionApi.post('/auth/logout')
     setSession()
@@ -36,5 +40,5 @@ export function SessionProvider({ children }: { children: ReactNode }) {
     setAccount(null)
   }
 
-  return <SessionContext.Provider value={{ account, loading, signIn, signOut }}>{children}</SessionContext.Provider>
+  return <SessionContext.Provider value={{ account, loading, signIn, signOut, updateName }}>{children}</SessionContext.Provider>
 }

@@ -1,6 +1,7 @@
 """Populate the local catalogue. Existing matching rows keep administrator edits."""
 
 
+import pandas as pd
 from sqlalchemy import select
 
 from app.core.config import ROOT, settings
@@ -13,6 +14,7 @@ from app.models.entities import (
     Job,
     JobSkill,
     LearningResource,
+    SeedStamp,
     Skill,
     SkillAlias,
     SkillPrerequisite,
@@ -35,7 +37,8 @@ DEMO_ADMIN = ("admin@example.com", "SkillBridgeAdmin2026!", "SkillBridge Admin")
 
 
 def lines(file: str):
-    return [line.split("|") for line in (DATA / file).read_text(encoding="utf8").splitlines() if line]
+    table = pd.read_csv(DATA / file, sep="|", header=None, dtype=str, keep_default_na=False)
+    return table.itertuples(index=False, name=None)
 
 
 def get_or_create(db, model, keys, **values):
@@ -76,12 +79,7 @@ def seed_account(db, email, password, name, role):
         db.add(StudentProfile(user_id=user.id, name=name))
 
 
-def seed(db, demo=False):
-    # Serialize repeatable seed runs on PostgreSQL, including a cold deployment.
-    if db.bind.dialect.name == "postgresql":
-        from sqlalchemy import func
-
-        db.execute(select(func.pg_advisory_xact_lock(47138244)))
+def seed_catalogue(db):
     skills = {}
     for category, definitions in lines("skills.txt"):
         for definition in definitions.split(";"):
@@ -117,6 +115,17 @@ def seed(db, demo=False):
         for difficulty, group, prompt, expected, exemplar in questions(name, scenario, concepts, required, optional):
             get_or_create(db, InterviewQuestion, {"prompt": prompt}, role_id=role.id, difficulty=difficulty,
                           category=group, concepts=expected, exemplar=exemplar)
+
+
+def seed(db, demo=False):
+    # Serialize repeatable seed runs on PostgreSQL, including a cold deployment.
+    if db.bind.dialect.name == "postgresql":
+        from sqlalchemy import func
+
+        db.execute(select(func.pg_advisory_xact_lock(47138244)))
+    if db.get(SeedStamp, "catalogue-v1") is None:
+        seed_catalogue(db)
+        db.add(SeedStamp(version="catalogue-v1"))
     if demo and settings().app_env != "production":
         seed_account(db, *DEMO_STUDENT, "student")
         seed_account(db, *DEMO_ADMIN, "admin")

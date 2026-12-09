@@ -5,6 +5,7 @@ export const SessionContext = createContext<{
   account: Account | null
   loading: boolean
   signIn: (session: Session) => void
+  updateName: (name: string) => void
   signOut: () => Promise<void>
 } | null>(null)
 

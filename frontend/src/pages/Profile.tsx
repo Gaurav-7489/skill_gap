@@ -3,16 +3,18 @@ import { useEffect, useState } from 'react'
 import { toast } from 'sonner'
 import { DataState, RoleSelect, SkillSelect } from '../components/Domain'
 import { Empty, Field, PageHeading, Panel, Tag } from '../components/UI'
+import { useSession } from '../context/session'
 import { uploadBody, useData, useSave } from '../hooks/data'
 import { api, errorMessage } from '../services/api'
 import type { Profile } from '../types/account'
 import type { Career, Project, Skill, UserSkill } from '../types/domain'
 
 function ProfileForm({ profile }: { profile: Profile }) {
+  const { updateName } = useSession()
   const roles = useData<Career[]>('/careers')
   const [value, setValue] = useState(profile)
   const save = useSave(async (data: Profile) => (await api.put<Profile>('/profile', data)).data,
-    { message: 'Profile updated.', onSaved: setValue })
+    { message: 'Profile updated.', onSaved: (data) => { setValue(data); updateName(data.name) } })
   const set = <K extends keyof Profile>(name: K, data: Profile[K]) => setValue((previous) => ({ ...previous, [name]: data }))
   return <form className="form-stack" onSubmit={(event) => { event.preventDefault(); save.mutate(value) }}>
     <div className="grid-two"><Field label="Full name"><input required minLength={2} maxLength={120} value={value.name} onChange={(e) => set('name', e.target.value)} /></Field>

@@ -306,3 +306,9 @@ class RateLimit(Base):
     window: Mapped[int]
     count: Mapped[int]
     expires_at: Mapped[int] = mapped_column(index=True)
+
+
+class SeedStamp(Base):
+    __tablename__ = "seed_stamps"
+    version: Mapped[str] = mapped_column(String(50), primary_key=True)
+    applied_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow)

@@ -2,7 +2,7 @@ import { zodResolver } from '@hookform/resolvers/zod'
 import { ArrowRight, Compass } from 'lucide-react'
 import { useState } from 'react'
 import { useForm } from 'react-hook-form'
-import { Link, Navigate, useLocation, useNavigate } from 'react-router-dom'
+import { Link, Navigate, useLocation } from 'react-router-dom'
 import { z } from 'zod'
 import { Brand, Field, Loading, Problem } from '../components/UI'
 import { useSession } from '../context/session'
@@ -21,12 +21,14 @@ function AuthFrame({ children }: { children: React.ReactNode }) {
 
 export function AuthPage({ register = false }: { register?: boolean }) {
   const { account, loading, signIn } = useSession()
-  const navigate = useNavigate()
   const location = useLocation()
   const [error, setError] = useState<unknown>()
   const form = useForm<Fields>({ resolver: zodResolver(fields), defaultValues: { name: '', email: '', password: '' } })
   if (loading) return <main className="auth-loading"><Loading /></main>
-  if (account) return <Navigate to="/" replace />
+  if (account) {
+    const destination = register ? '/profile' : (location.state?.from || (account.role === 'admin' ? '/admin' : '/'))
+    return <Navigate to={destination} replace />
+  }
   const submit = form.handleSubmit(async (values) => {
     setError(undefined)
     if (register && (values.name.trim().length < 2 || values.password.length < 10)) {
@@ -37,7 +39,6 @@ export function AuthPage({ register = false }: { register?: boolean }) {
     try {
       const { data } = await sessionApi.post<Session>(register ? '/auth/register' : '/auth/login', values)
       signIn(data)
-      navigate(register ? '/profile' : (location.state?.from || (data.user.role === 'admin' ? '/admin' : '/')), { replace: true })
     } catch (failure) { setError(failure) }
   })
   return <AuthFrame><h1>{register ? 'Create your account' : 'Sign in to SkillBridge'}</h1>

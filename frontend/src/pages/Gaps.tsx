@@ -32,8 +32,8 @@ export default function GapsPage() {
         {data.skills.length ? <><div className="chart" aria-label="Radar chart of required skill proficiency and target levels"><ResponsiveContainer width="100%" height={290}>
           <RadarChart outerRadius="61%" data={data.skills.filter((item) => item.required).map((item) => ({ name: item.name, current: item.proficiency ?? 0, target: item.target }))}>
             <PolarGrid /><PolarAngleAxis dataKey="name" tick={{ fill: '#425875', fontSize: 10 }} /><PolarRadiusAxis domain={[0, 5]} tick={false} axisLine={false} />
-            <Radar name="Target" dataKey="target" stroke="#7893ba" fill="#a8bcdb" fillOpacity={.18} />
-            <Radar name="Self-assessment" dataKey="current" stroke="#2563eb" fill="#2563eb" fillOpacity={.3} /><Tooltip />
+            <Radar name="Target" dataKey="target" stroke="#7893ba" fill="#a8bcdb" fillOpacity={.18} isAnimationActive={false} />
+            <Radar name="Self-assessment" dataKey="current" stroke="#2563eb" fill="#2563eb" fillOpacity={.3} isAnimationActive={false} /><Tooltip />
           </RadarChart></ResponsiveContainer></div>
           <div className="actions"><Tag tone="info">Self-assessment</Tag><Tag>Target level</Tag></div></> :
           <Empty title="This role has no skill requirements" />}
