@@ -1,7 +1,7 @@
 """ initial relational schema
 
 Revision ID: 0001
-Revises: 
+Revises:
 """
 import sqlalchemy as sa
 from alembic import op

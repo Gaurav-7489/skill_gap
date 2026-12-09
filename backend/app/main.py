@@ -7,6 +7,7 @@ from sqlalchemy.exc import SQLAlchemyError
 from starlette.exceptions import HTTPException
 
 from app.api.accounts import auth, profile
+from app.api.resumes import router as resumes
 from app.core.config import settings
 from app.database.session import engine
 
@@ -53,3 +54,5 @@ def health():
 
 app.include_router(auth, prefix="/api")
 app.include_router(profile, prefix="/api")
+app.include_router(resumes, prefix="/api")
+

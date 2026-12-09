@@ -1,0 +1,56 @@
+HTML|MDN Learn Web Development|https://developer.mozilla.org/en-US/docs/Learn_web_development
+CSS|MDN CSS|https://developer.mozilla.org/en-US/docs/Web/CSS
+JavaScript|MDN JavaScript Guide|https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide
+TypeScript|TypeScript Handbook|https://www.typescriptlang.org/docs/handbook/intro.html
+React|React Learn|https://react.dev/learn
+Web Accessibility|W3C Accessibility Fundamentals|https://www.w3.org/WAI/fundamentals/
+Python|Python Tutorial|https://docs.python.org/3/tutorial/
+FastAPI|FastAPI Tutorial|https://fastapi.tiangolo.com/tutorial/
+REST APIs|Microsoft Web API Design|https://learn.microsoft.com/en-us/azure/architecture/best-practices/api-design
+SQL|PostgreSQL SQL Tutorial|https://www.postgresql.org/docs/current/tutorial-sql.html
+PostgreSQL|PostgreSQL Manual|https://www.postgresql.org/docs/current/
+Git|Pro Git|https://git-scm.com/book/en/v2
+Pytest|Pytest Getting Started|https://docs.pytest.org/en/stable/getting-started.html
+Object-Oriented Programming|Python Classes|https://docs.python.org/3/tutorial/classes.html
+Data Structures|Open Data Structures|https://opendatastructures.org/
+Algorithms|MIT Introduction to Algorithms|https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/
+Unit Testing|Python unittest|https://docs.python.org/3/library/unittest.html
+Microsoft Excel|Microsoft Excel Help|https://support.microsoft.com/en-us/excel
+Statistics|OpenStax Introductory Statistics|https://openstax.org/details/books/introductory-statistics-2e
+Data Cleaning|Pandas User Guide|https://pandas.pydata.org/docs/user_guide/index.html
+Data Visualization|Matplotlib Tutorials|https://matplotlib.org/stable/tutorials/index.html
+Pandas|Pandas Getting Started|https://pandas.pydata.org/docs/getting_started/index.html
+Machine Learning|Google Machine Learning Crash Course|https://developers.google.com/machine-learning/crash-course
+Model Evaluation|Scikit-learn Model Evaluation|https://scikit-learn.org/stable/modules/model_evaluation.html
+Docker|Docker Get Started|https://docs.docker.com/get-started/
+MLOps|Google Cloud MLOps Architecture|https://cloud.google.com/architecture/mlops-continuous-delivery-and-automation-pipelines-in-machine-learning
+Natural Language Processing|Hugging Face LLM Course|https://huggingface.co/learn/llm-course/chapter1/1
+Embeddings|Sentence Transformers Quickstart|https://www.sbert.net/docs/quickstart.html
+Sentence Transformers|Sentence Transformers Documentation|https://www.sbert.net/
+Security Monitoring|NIST Cybersecurity Framework|https://www.nist.gov/cyberframework
+Incident Response|NIST SP 800-61 Rev. 3|https://csrc.nist.gov/pubs/sp/800/61/r3/final
+Log Analysis|OWASP Logging Cheat Sheet|https://cheatsheetseries.owasp.org/cheatsheets/Logging_Cheat_Sheet.html
+Networking|Cisco Skills for All|https://www.netacad.com/
+Access Control|OWASP Authorization Cheat Sheet|https://cheatsheetseries.owasp.org/cheatsheets/Authorization_Cheat_Sheet.html
+Linux|Linux Foundation Training|https://training.linuxfoundation.org/
+AWS|AWS Cloud Essentials|https://aws.amazon.com/getting-started/cloud-essentials/
+Terraform|HashiCorp Terraform Tutorials|https://developer.hashicorp.com/terraform/tutorials
+Cloud IAM|AWS IAM User Guide|https://docs.aws.amazon.com/IAM/latest/UserGuide/introduction.html
+CI/CD|GitHub Actions Documentation|https://docs.github.com/en/actions
+Kubernetes|Kubernetes Basics|https://kubernetes.io/docs/tutorials/kubernetes-basics/
+Figma|Figma Help Center|https://help.figma.com/hc/en-us
+User Research|GOV.UK User Research Guide|https://www.gov.uk/service-manual/user-research
+Wireframing|Figma Design Beginner Tutorials|https://help.figma.com/hc/en-us/categories/360002042553-Figma-Design
+Prototyping|Figma Prototyping|https://help.figma.com/hc/en-us/categories/360002042553-Figma-Design
+Usability Testing|GOV.UK Moderated Usability Testing|https://www.gov.uk/service-manual/user-research/using-moderated-usability-testing
+Database Backup|PostgreSQL Backup and Restore|https://www.postgresql.org/docs/current/backup.html
+Database Indexing|PostgreSQL Indexes|https://www.postgresql.org/docs/current/indexes.html
+Test Planning|ISTQB Foundation Level|https://www.istqb.org/certifications/certified-tester-foundation-level
+Test Automation|Playwright Introduction|https://playwright.dev/docs/intro
+Regression Testing|ISTQB Foundation Level|https://www.istqb.org/certifications/certified-tester-foundation-level
+End-to-End Testing|Playwright Best Practices|https://playwright.dev/docs/best-practices
+Requirements Analysis|GOV.UK Writing User Stories|https://www.gov.uk/service-manual/agile-delivery/writing-user-stories
+Process Mapping|GOV.UK User Research Guide|https://www.gov.uk/service-manual/user-research
+Stakeholder Management|Scrum Guide|https://scrumguides.org/scrum-guide.html
+Acceptance Criteria|GOV.UK Writing User Stories|https://www.gov.uk/service-manual/agile-delivery/writing-user-stories
+User Stories|GOV.UK Writing User Stories|https://www.gov.uk/service-manual/agile-delivery/writing-user-stories
